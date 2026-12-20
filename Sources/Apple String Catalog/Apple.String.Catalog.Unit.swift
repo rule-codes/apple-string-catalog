@@ -4,9 +4,9 @@ extension Apple.String.Catalog {
     public struct Unit: Sendable, Hashable {
         public var state: State
 
-        public var value: Swift.String
+        public var value: Swift::String
 
-        public init(_ value: Swift.String, state: State = .translated) {
+        public init(_ value: Swift::String, state: State = .translated) {
             self.value = value
             self.state = state
         }

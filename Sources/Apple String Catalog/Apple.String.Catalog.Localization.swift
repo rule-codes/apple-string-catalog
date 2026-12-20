@@ -22,7 +22,7 @@ extension Apple.String.Catalog.Localization {
         }
     }
 
-    static func key(of category: Unicode.CLDR.Plural.Category) -> Swift.String {
+    static func key(of category: Unicode.CLDR.Plural.Category) -> Swift::String {
         switch category {
         case .zero: "zero"
         case .one: "one"

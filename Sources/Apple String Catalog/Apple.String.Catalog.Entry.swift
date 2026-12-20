@@ -3,14 +3,14 @@ public import IETF_RFC_8259
 
 extension Apple.String.Catalog {
     public struct Entry: Sendable, Hashable {
-        public var comment: Swift.String?
+        public var comment: Swift::String?
 
         public var extraction: Extraction?
 
         public var localizations: [IETF.BCP.`47`.Tag: Localization]
 
         public init(
-            comment: Swift.String? = nil,
+            comment: Swift::String? = nil,
             extraction: Extraction? = nil,
             localizations: [IETF.BCP.`47`.Tag: Localization] = [:]
         ) {

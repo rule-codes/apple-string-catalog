@@ -5,9 +5,9 @@ extension Apple.String {
     public struct Catalog: Sendable, Hashable {
         public var source: IETF.BCP.`47`.Tag
 
-        public var strings: [Swift.String: Entry]
+        public var strings: [Swift::String: Entry]
 
-        public init(source: IETF.BCP.`47`.Tag, strings: [Swift.String: Entry] = [:]) {
+        public init(source: IETF.BCP.`47`.Tag, strings: [Swift::String: Entry] = [:]) {
             self.source = source
             self.strings = strings
         }
