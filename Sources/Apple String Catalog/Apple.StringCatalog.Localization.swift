@@ -1,14 +1,14 @@
 public import IETF_RFC_8259
 public import Unicode_CLDR
 
-extension Apple.String.Catalog {
+extension Apple.StringCatalog {
     public enum Localization: Sendable, Hashable {
         case unit(Unit)
         case plural([Unicode.CLDR.Plural.Category: Unit])
     }
 }
 
-extension Apple.String.Catalog.Localization {
+extension Apple.StringCatalog.Localization {
     public var json: IETF.RFC.`8259`.Value {
         switch self {
         case .unit(let unit):
@@ -22,7 +22,7 @@ extension Apple.String.Catalog.Localization {
         }
     }
 
-    static func key(of category: Unicode.CLDR.Plural.Category) -> Swift::String {
+    static func key(of category: Unicode.CLDR.Plural.Category) -> String {
         switch category {
         case .zero: "zero"
         case .one: "one"

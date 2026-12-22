@@ -1,20 +1,21 @@
+public import Apple
 public import IETF_BCP_47
 public import IETF_RFC_8259
 
-extension Apple.String {
-    public struct Catalog: Sendable, Hashable {
+extension Apple {
+    public struct StringCatalog: Sendable, Hashable {
         public var source: IETF.BCP.`47`.Tag
 
-        public var strings: [Swift::String: Entry]
+        public var strings: [String: Entry]
 
-        public init(source: IETF.BCP.`47`.Tag, strings: [Swift::String: Entry] = [:]) {
+        public init(source: IETF.BCP.`47`.Tag, strings: [String: Entry] = [:]) {
             self.source = source
             self.strings = strings
         }
     }
 }
 
-extension Apple.String.Catalog {
+extension Apple.StringCatalog {
     public var json: IETF.RFC.`8259`.Value {
         var root = IETF.RFC.`8259`.Object()
         root["sourceLanguage"] = .string(source.value)

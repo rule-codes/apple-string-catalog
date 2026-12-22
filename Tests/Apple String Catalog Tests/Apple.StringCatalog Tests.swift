@@ -5,31 +5,31 @@ import Testing
 import Unicode_CLDR
 
 @Suite
-struct `Apple.String.Catalog Tests` {
-    static func catalog() throws -> Apple.String.Catalog {
+struct `Apple.StringCatalog Tests` {
+    static func catalog() throws -> Apple.StringCatalog {
         let english = try IETF.BCP.`47`.Tag("en")
         let dutch = try IETF.BCP.`47`.Tag("nl")
-        return Apple.String.Catalog(
+        return Apple.StringCatalog(
             source: english,
             strings: [
-                "welcome": Apple.String.Catalog.Entry(
+                "welcome": Apple.StringCatalog.Entry(
                     comment: "The title of the first screen.",
                     extraction: .manual,
                     localizations: [
-                        english: .unit(Apple.String.Catalog.Unit("Welcome")),
-                        dutch: .unit(Apple.String.Catalog.Unit("Welkom")),
+                        english: .unit(Apple.StringCatalog.Unit("Welcome")),
+                        dutch: .unit(Apple.StringCatalog.Unit("Welkom")),
                     ]
                 ),
-                "%lld items": Apple.String.Catalog.Entry(
+                "%lld items": Apple.StringCatalog.Entry(
                     extraction: .manual,
                     localizations: [
                         english: .plural([
-                            .one: Apple.String.Catalog.Unit("%lld item"),
-                            .other: Apple.String.Catalog.Unit("%lld items"),
+                            .one: Apple.StringCatalog.Unit("%lld item"),
+                            .other: Apple.StringCatalog.Unit("%lld items"),
                         ]),
                         dutch: .plural([
-                            .one: Apple.String.Catalog.Unit("%lld onderdeel"),
-                            .other: Apple.String.Catalog.Unit("%lld onderdelen", state: .needsReview),
+                            .one: Apple.StringCatalog.Unit("%lld onderdeel"),
+                            .other: Apple.StringCatalog.Unit("%lld onderdelen", state: .needsReview),
                         ]),
                     ]
                 ),
@@ -113,7 +113,7 @@ struct `Apple.String.Catalog Tests` {
     @Test
     func `the same catalog writes the same bytes`() throws {
         let catalog = try Self.catalog()
-        var reordered = Apple.String.Catalog(source: catalog.source)
+        var reordered = Apple.StringCatalog(source: catalog.source)
         for key in catalog.strings.keys.sorted().reversed() {
             reordered.strings[key] = catalog.strings[key]
         }
@@ -123,11 +123,11 @@ struct `Apple.String.Catalog Tests` {
     @Test
     func `a text with quotes, slashes and a line break is escaped as JSON`() throws {
         let english = try IETF.BCP.`47`.Tag("en")
-        let catalog = Apple.String.Catalog(
+        let catalog = Apple.StringCatalog(
             source: english,
             strings: [
-                "path": Apple.String.Catalog.Entry(
-                    localizations: [english: .unit(Apple.String.Catalog.Unit("a/b \"c\"\nd", state: .new))]
+                "path": Apple.StringCatalog.Entry(
+                    localizations: [english: .unit(Apple.StringCatalog.Unit("a/b \"c\"\nd", state: .new))]
                 )
             ]
         )

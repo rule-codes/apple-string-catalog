@@ -1,16 +1,16 @@
 public import IETF_BCP_47
 public import IETF_RFC_8259
 
-extension Apple.String.Catalog {
+extension Apple.StringCatalog {
     public struct Entry: Sendable, Hashable {
-        public var comment: Swift::String?
+        public var comment: String?
 
         public var extraction: Extraction?
 
         public var localizations: [IETF.BCP.`47`.Tag: Localization]
 
         public init(
-            comment: Swift::String? = nil,
+            comment: String? = nil,
             extraction: Extraction? = nil,
             localizations: [IETF.BCP.`47`.Tag: Localization] = [:]
         ) {
@@ -21,7 +21,7 @@ extension Apple.String.Catalog {
     }
 }
 
-extension Apple.String.Catalog.Entry {
+extension Apple.StringCatalog.Entry {
     public var json: IETF.RFC.`8259`.Value {
         var object = IETF.RFC.`8259`.Object()
         if let comment { object["comment"] = .string(comment) }
