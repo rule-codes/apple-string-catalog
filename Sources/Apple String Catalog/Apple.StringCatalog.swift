@@ -17,13 +17,14 @@ extension Apple {
 
 extension Apple.StringCatalog {
     public var json: IETF.RFC.`8259`.Value {
-        var root = IETF.RFC.`8259`.Object()
-        root["sourceLanguage"] = .string(source.value)
-        root["strings"] = .object(
-            IETF.RFC.`8259`.Object(strings.map { (key: $0.key, value: $0.value.json) })
+        let entries = IETF.RFC.`8259`.Object(strings.map { (key: $0.key, value: $0.value.json) })
+        return .object(
+            IETF.RFC.`8259`.Object([
+                (key: "sourceLanguage", value: .string(source.value)),
+                (key: "strings", value: .object(entries)),
+                (key: "version", value: "1.0"),
+            ])
         )
-        root["version"] = "1.0"
-        return .object(root)
     }
 
     public var bytes: [UInt8] {
