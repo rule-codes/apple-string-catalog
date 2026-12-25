@@ -15,7 +15,7 @@ let package = Package(
         .library(name: "Apple String Catalog", targets: ["Apple String Catalog"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/apple", branch: "main"),
+        .package(url: "https://github.com/rule-codes/apple-publications", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-bcp-47", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-8259", branch: "main"),
         .package(url: "https://github.com/rule-codes/unicode-cldr", branch: "main"),
@@ -24,7 +24,7 @@ let package = Package(
         .target(
             name: "Apple String Catalog",
             dependencies: [
-                .product(name: "Apple", package: "apple"),
+                .product(name: "Apple", package: "apple-publications"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "IETF RFC 8259", package: "ietf-rfc-8259"),
                 .product(name: "Unicode CLDR", package: "unicode-cldr"),
@@ -34,7 +34,7 @@ let package = Package(
             name: "Apple String Catalog Tests",
             dependencies: [
                 .target(name: "Apple String Catalog"),
-                .product(name: "Apple", package: "apple"),
+                .product(name: "Apple", package: "apple-publications"),
                 .product(name: "IETF BCP 47", package: "ietf-bcp-47"),
                 .product(name: "Unicode CLDR", package: "unicode-cldr"),
             ]
