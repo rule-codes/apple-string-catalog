@@ -135,4 +135,20 @@ struct `Apple.StringCatalog Tests` {
         #expect(text.contains(#""value": "a/b \"c\"\nd""#))
         #expect(text.contains(#""state": "new""#))
     }
+
+    @Test(
+        arguments: [
+            (.zero, "zero"), (.one, "one"), (.two, "two"), (.few, "few"), (.many, "many"), (.other, "other"),
+        ] as [(Unicode.CLDR.Plural.Category, String)]
+    )
+    func `each plural category is written under its CLDR name`(category: Unicode.CLDR.Plural.Category, name: String) throws {
+        let english = try IETF.BCP.`47`.Tag("en")
+        let units = [category: Apple.StringCatalog.Unit("a")]
+        let catalog = Apple.StringCatalog(
+            source: english,
+            strings: ["key": Apple.StringCatalog.Entry(localizations: [english: .plural(units)])]
+        )
+        let text = String(decoding: catalog.bytes, as: UTF8.self)
+        #expect(text.contains("\"plural\": {\n              \"\(name)\": {"))
+    }
 }
