@@ -27,7 +27,7 @@ extension Apple.StringCatalog {
         )
     }
 
-    public var bytes: [UInt8] {
+    public var bytes: [Byte] {
         IETF.RFC.`8259`.Encode.encode(
             json,
             options: IETF.RFC.`8259`.Encode.Options(prettyPrint: true, sortKeys: true)

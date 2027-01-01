@@ -107,7 +107,7 @@ struct `Apple.StringCatalog Tests` {
 
     @Test
     func `a catalog with a plain and a plural text in two languages writes the file`() throws {
-        #expect(try Self.catalog().bytes == Array(Self.file.utf8))
+        #expect(try Self.catalog().bytes == [Byte](utf8: Self.file))
     }
 
     @Test
